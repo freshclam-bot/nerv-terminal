@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NERV Central Command</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #050b08;
+  color: #e6a23c;
+  font-family: monospace;
+  margin: 0;
+  padding: 3%;
+}
+header {
+  border-bottom: 3px solid #e6a23c;
+  padding-bottom: 15px;
+}
+h1 { font-size: 36px; margin: 0; }
+h2 { font-size: 22px; }
+.green { color: #65cf91; }
+.panel {
+  border: 1px solid #427453;
+  background: #0a1710;
+  padding: 20px;
+  margin-top: 20px;
+}
+#clock {
+  font-size: 80px;
+  text-align: center;
+}
+#date {
+  text-align: center;
+  font-size: 22px;
+}
+#mode {
+  font-size: 35px;
+  text-align: center;
+}
+table {
+  width: 100%;
+  border-spacing: 12px;
+}
+td {
+  width: 33%;
+  border: 1px solid #427453;
+  padding: 20px;
+  background: #0a1710;
+  vertical-align: top;
+}
+button {
+  background: #10251a;
+  border: 1px solid #e6a23c;
+  color: #e6a23c;
+  font-family: monospace;
+  font-size: 18px;
+  padding: 12px;
+  margin: 5px;
+  cursor: pointer;
+}
+button:focus {
+  background: #e6a23c;
+  color: black;
+}
+footer {
+  margin-top: 25px;
+  border-top: 1px solid #427453;
+  padding-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NERV // CENTRAL COMMAND</h1>
+<p>PROJECT EVANGELION — TERMINAL V3</p>
+<p class="green">MAYA IBUKI // LOCAL TERMINAL</p>
+</header>
+
+<div class="panel">
+<div id="clock">00:00:00</div>
+<div id="date"></div>
+</div>
+
+<div class="panel">
+<div id="mode">STANDBY MODE</div>
+<p id="message" style="text-align:center">
+Awaiting instructions.
+</p>
+</div>
+
+<table>
+<tr>
+<td>
+<h2>MELCHIOR</h2>
+<p>EDUCATION</p>
+<p>ASUKA / FUYUTSUKI</p>
+<p id="countdown" class="green"></p>
+</td>
+<td>
+<h2>BALTHASAR</h2>
+<p>FINANCE</p>
+<p>RITSUKO / HYUGA</p>
+<p class="green">MODULE READY</p>
+</td>
+<td>
+<h2>CASPER</h2>
+<p>OPERATIONS</p>
+<p>MISATO / AOBA</p>
+<p class="green">MODULE READY</p>
+</td>
+</tr>
+</table>
+
+<div style="text-align:center">
+<button onclick="setMode('STANDBY','Awaiting instructions.')">STANDBY</button>
+<button onclick="setMode('STUDY','Education protocol initiated.')">STUDY</button>
+<button onclick="setMode('GAMING','Recreation protocol initiated.')">GAMING</button>
+<button onclick="setMode('CINEMA','Cinema mode initiated.')">CINEMA</button>
+<button onclick="setMode('FOCUS','Maintain concentration.')">FOCUS</button>
+<button onclick="setMode('SLEEP','Rest and recovery.')">SLEEP</button>
+</div>
+
+<footer>
+NERV HQ // MAGI INTERFACE // V3.0
+<br>
+LOCAL DISPLAY — NO LIVE DATA CONNECTION
+</footer>
+
+<script>
+function pad(n) {
+  return n < 10 ? '0' + n : n;
+}
+function updateClock() {
+  var d = new Date();
+  document.getElementById('clock').innerHTML =
+    pad(d.getHours()) + ':' +
+    pad(d.getMinutes()) + ':' +
+    pad(d.getSeconds());
+  document.getElementById('date').innerHTML =
+    pad(d.getDate()) + '.' +
+    pad(d.getMonth()+1) + '.' +
+    d.getFullYear();
+  var target = Date.UTC(2027,0,13);
+  var today = Date.UTC(d.getFullYear(),
+    d.getMonth(),d.getDate());
+  var days = Math.ceil((target-today)/86400000);
+  document.getElementById('countdown').innerHTML =
+    days > 0 ? 'EXAM T-MINUS ' + days + ' DAYS' :
+    days === 0 ? 'EXAM DAY' : 'EXAM DATE PASSED';
+}
+function setMode(mode,message) {
+  document.getElementById('mode').innerHTML =
+    mode + ' MODE';
+  document.getElementById('message').innerHTML =
+    message;
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
