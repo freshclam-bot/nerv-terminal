@@ -6,6 +6,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NERV Central Command</title>
 <style>
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+header {
+  position: absolute;
+  top: 2%;
+  left: 3%;
+  width: 94%;
+  height: 13%;
+  padding: 0;
+}
+header h1 { font-size: 4vh; }
+header p {
+  font-size: 1.8vh;
+  margin: 3px 0;
+}
+.panel {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  margin: 0;
+  padding: 0;
+}
+header + .panel {
+  top: 17%;
+  height: 24%;
+}
+#clock { font-size: 13vh; }
+#date { font-size: 3vh; }
+.panel + .panel {
+  top: 43%;
+  height: 12%;
+}
+#mode { font-size: 4vh; }
+#message {
+  font-size: 2vh;
+  margin: 4px;
+}
+table {
+  position: absolute;
+  top: 57%;
+  left: 2%;
+  width: 96%;
+  height: 25%;
+  border-spacing: 8px;
+}
+td {
+  padding: 1%;
+  text-align: center;
+  font-size: 2.2vh;
+}
+td h2 {
+  font-size: 3.2vh;
+  margin: 4px;
+}
+td p { margin: 4px; }
+table + div {
+  position: absolute;
+  top: 84%;
+  left: 3%;
+  width: 94%;
+  white-space: nowrap;
+}
+button {
+  width: 15%;
+  font-size: 2.2vh;
+  padding: 1vh 0;
+  margin: 0.3%;
+}
+footer {
+  position: absolute;
+  bottom: 1%;
+  left: 3%;
+  width: 94%;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 1.5vh;
+}
+
 * { box-sizing: border-box; }
 body {
   background: #050b08;
