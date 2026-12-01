@@ -6,154 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NERV Central Command</title>
 <style>
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-header {
-  position: absolute;
-  top: 2%;
-  left: 3%;
-  width: 94%;
-  height: 13%;
-  padding: 0;
-}
-header h1 { font-size: 4vh; }
-header p {
-  font-size: 1.8vh;
-  margin: 3px 0;
-}
-.panel {
-  position: absolute;
-  left: 3%;
-  width: 94%;
-  margin: 0;
-  padding: 0;
-}
-header + .panel {
-  top: 17%;
-  height: 24%;
-}
-#clock { font-size: 13vh; }
-#date { font-size: 3vh; }
-.panel + .panel {
-  top: 43%;
-  height: 12%;
-}
-#mode { font-size: 4vh; }
-#message {
-  font-size: 2vh;
-  margin: 4px;
-}
-table {
-  position: absolute;
-  top: 57%;
-  left: 2%;
-  width: 96%;
-  height: 25%;
-  border-spacing: 8px;
-}
-td {
-  padding: 1%;
-  text-align: center;
-  font-size: 2.2vh;
-}
-td h2 {
-  font-size: 3.2vh;
-  margin: 4px;
-}
-td p { margin: 4px; }
-table + div {
-  position: absolute;
-  top: 84%;
-  left: 3%;
-  width: 94%;
-  white-space: nowrap;
-}
-button {
-  width: 15%;
-  font-size: 2.2vh;
-  padding: 1vh 0;
-  margin: 0.3%;
-}
-footer {
-  position: absolute;
-  bottom: 1%;
-  left: 3%;
-  width: 94%;
-  margin: 0;
-  padding: 4px 0;
-  font-size: 1.5vh;
-}
-
-* { box-sizing: border-box; }
-body {
-  background: #050b08;
-  color: #e6a23c;
-  font-family: monospace;
-  margin: 0;
-  padding: 3%;
-}
-header {
-  border-bottom: 3px solid #e6a23c;
-  padding-bottom: 15px;
-}
-h1 { font-size: 36px; margin: 0; }
-h2 { font-size: 22px; }
-.green { color: #65cf91; }
-.panel {
-  border: 1px solid #427453;
-  background: #0a1710;
-  padding: 20px;
-  margin-top: 20px;
-}
-#clock {
-  font-size: 80px;
-  text-align: center;
-}
-#date {
-  text-align: center;
-  font-size: 22px;
-}
-#mode {
-  font-size: 35px;
-  text-align: center;
-}
-table {
-  width: 100%;
-  border-spacing: 12px;
-}
-td {
-  width: 33%;
-  border: 1px solid #427453;
-  padding: 20px;
-  background: #0a1710;
-  vertical-align: top;
-}
-button {
-  background: #10251a;
-  border: 1px solid #e6a23c;
-  color: #e6a23c;
-  font-family: monospace;
-  font-size: 18px;
-  padding: 12px;
-  margin: 5px;
-  cursor: pointer;
-}
-button:focus {
-  background: #e6a23c;
-  color: black;
-}
-footer {
-  margin-top: 25px;
-  border-top: 1px solid #427453;
-  padding-top: 12px;
-}
-
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden}#screen{position:absolute;width:960px;height:540px;transform-origin:0 0;-webkit-transform-origin:0 0}header{top:12px;left:24px;width:912px;height:58px;padding:0}header h1{font-size:30px}header p{font-size:13px;margin:2px 0}.panel{left:24px;width:912px;margin:0;padding:0}header + .panel{top:80px;height:130px}#clock{font-size:82px;line-height:94px}#date{font-size:22px}.panel + .panel{top:220px;height:65px}#mode{font-size:27px}#message{font-size:16px;margin:4px}table{top:292px;left:18px;width:924px;height:135px;border-spacing:6px;table-layout:fixed}td{padding:8px;text-align:center;font-size:17px}td h2{font-size:25px;margin:4px}td p{margin:4px}table + div{top:440px;left:24px;width:912px;white-space:nowrap}button{width:122px;height:42px;font-size:16px;padding:0;margin:0 3px}footer{top:495px;bottom:auto;left:24px;width:912px;margin:0;padding:5px 0;font-size:13px}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050b08;color:#e6a23c;font-family:monospace}
+#screen{position:absolute;left:0;top:0;width:100%;height:100%}header{position:absolute;top:2%;left:3%;width:94%;height:13%;border-bottom:2px solid #e6a23c}h1{font-size:4vh;margin:0}header p{font-size:1.8vh;margin:2px 0}.green{color:#65cf91}.panel{position:absolute;left:3%;width:94%;background:#0a1710;border:1px solid #427453;text-align:center}header+.panel{top:17%;height:24%}#clock{font-size:12vh;line-height:15vh}#date{font-size:3vh}.panel+.panel{top:43%;height:12%}#mode{font-size:4vh}#message{font-size:2vh;margin:3px}table{position:absolute;top:57%;left:2%;width:96%;height:25%;table-layout:fixed;border-spacing:6px}td{border:1px solid #427453;background:#0a1710;text-align:center;font-size:2.2vh}td h2{font-size:3.2vh;margin:3px}td p{margin:3px}#controls{position:absolute;top:84%;left:3%;width:94%;white-space:nowrap;text-align:center;z-index:10}#controls a{display:inline-block;width:13.5%;margin:0 .2%;padding:1.5vh 0;border:1px solid #e6a23c;background:#10251a;color:#e6a23c;text-decoration:none;font:bold 2.2vh monospace;cursor:pointer}#controls a:focus,#controls a.active{background:#e6a23c;color:#050b08}footer{position:absolute;bottom:1%;left:3%;width:94%;border-top:1px solid #427453;padding-top:3px;font-size:1.5vh}
 </style>
 </head>
 <body><div id="screen">
@@ -199,17 +53,10 @@ Awaiting instructions.
 </tr>
 </table>
 
-<div style="text-align:center">
-<button onclick="setMode('STANDBY','Awaiting instructions.')">STANDBY</button>
-<button onclick="setMode('STUDY','Education protocol initiated.')">STUDY</button>
-<button onclick="setMode('GAMING','Recreation protocol initiated.')">GAMING</button>
-<button onclick="setMode('CINEMA','Cinema mode initiated.')">CINEMA</button>
-<button onclick="setMode('FOCUS','Maintain concentration.')">FOCUS</button>
-<button onclick="setMode('SLEEP','Rest and recovery.')">SLEEP</button>
-<button onclick="reloadPage()">RELOAD</button></div>
+<div id="controls"><a id="btn-STANDBY" href="#STANDBY" onclick="setMode('STANDBY');return true;">STANDBY</a><a id="btn-STUDY" href="#STUDY" onclick="setMode('STUDY');return true;">STUDY</a><a id="btn-GAMING" href="#GAMING" onclick="setMode('GAMING');return true;">GAMING</a><a id="btn-CINEMA" href="#CINEMA" onclick="setMode('CINEMA');return true;">CINEMA</a><a id="btn-FOCUS" href="#FOCUS" onclick="setMode('FOCUS');return true;">FOCUS</a><a id="btn-SLEEP" href="#SLEEP" onclick="setMode('SLEEP');return true;">SLEEP</a><a href="?reload=1" onclick="reloadPage();return false;">RELOAD</a></div>
 
 <footer>
-NERV HQ // MAGI INTERFACE // V3.1
+NERV HQ // MAGI INTERFACE // V3.2
 <br>
 LOCAL DISPLAY — NO LIVE DATA CONNECTION
 </footer></div>
@@ -236,14 +83,12 @@ function updateClock() {
     days > 0 ? 'EXAM T-MINUS ' + days + ' DAYS' :
     days === 0 ? 'EXAM DAY' : 'EXAM DATE PASSED';
 }
-function setMode(mode,message) {
-  document.getElementById('mode').innerHTML =
-    mode + ' MODE';
-  document.getElementById('message').innerHTML =
-    message;
-}
-updateClock();
-setInterval(updateClock,1000);
-function fit(){var w=document.documentElement.clientWidth||window.innerWidth||960,h=document.documentElement.clientHeight||window.innerHeight||540,s=Math.min(w/960,h/540)*0.98,e=document.getElementById('screen');e.style.left=Math.floor((w-960*s)/2)+'px';e.style.top=Math.floor((h-540*s)/2)+'px';e.style.transform='scale('+s+')';e.style.webkitTransform='scale('+s+')';}function reloadPage(){window.location.replace(window.location.pathname+'?v='+new Date().getTime());}fit();window.onresize=fit;setInterval(reloadPage,300000);</script>
+var modes={STANDBY:'Awaiting instructions.',STUDY:'Education protocol initiated.',GAMING:'Recreation protocol initiated.',CINEMA:'Cinema mode initiated.',FOCUS:'Maintain concentration.',SLEEP:'Rest and recovery.'};
+var current='STANDBY';
+function setMode(m){if(!modes[m])return;document.getElementById('btn-'+current).className='';current=m;document.getElementById('btn-'+m).className='active';document.getElementById('mode').innerHTML=m+' MODE';document.getElementById('message').innerHTML=modes[m];}
+function syncMode(){var m=window.location.hash.substring(1);if(modes[m])setMode(m);}
+function reloadPage(){window.location.replace(window.location.pathname+'?v='+new Date().getTime()+'#'+current);}
+setMode('STANDBY');syncMode();window.onhashchange=syncMode;updateClock();setInterval(updateClock,1000);setInterval(reloadPage,300000);
+</script>
 </body>
 </html>
