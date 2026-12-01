@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050b08;color:#e6a23c;font-family:monospace}
 #screen{position:absolute;left:0;top:0;width:100%;height:100%}header{position:absolute;top:2%;left:3%;width:94%;height:13%;border-bottom:2px solid #e6a23c}h1{font-size:4vh;margin:0}header p{font-size:1.8vh;margin:2px 0}.green{color:#65cf91}.panel{position:absolute;left:3%;width:94%;background:#0a1710;border:1px solid #427453;text-align:center}header+.panel{top:17%;height:24%}#clock{font-size:12vh;line-height:15vh}#date{font-size:3vh}.panel+.panel{top:43%;height:12%}#mode{font-size:4vh}#message{font-size:2vh;margin:3px}table{position:absolute;top:57%;left:2%;width:96%;height:25%;table-layout:fixed;border-spacing:6px}td{border:1px solid #427453;background:#0a1710;text-align:center;font-size:2.2vh}td h2{font-size:3.2vh;margin:3px}td p{margin:3px}#controls{position:absolute;top:84%;left:3%;width:94%;white-space:nowrap;text-align:center;z-index:10}#controls a{display:inline-block;width:13.5%;margin:0 .2%;padding:1.5vh 0;border:1px solid #e6a23c;background:#10251a;color:#e6a23c;text-decoration:none;font:bold 2.2vh monospace;cursor:pointer}#controls a:focus,#controls a.active{background:#e6a23c;color:#050b08}footer{position:absolute;bottom:1%;left:3%;width:94%;border-top:1px solid #427453;padding-top:3px;font-size:1.5vh}
-</style>
+body.STUDY{background:#07180e;color:#65cf91}body.GAMING{background:#160b25;color:#b38aff}body.CINEMA{background:#080e18;color:#779bc5}body.FOCUS{background:#210e08;color:#ed7755}body.SLEEP{background:#030303;color:#777}body.GAMING .panel,body.GAMING td{background:#211331;border-color:#7855a0}body.CINEMA .panel,body.CINEMA td{background:#101724;border-color:#40536d}body.FOCUS .panel,body.FOCUS td{background:#29150e;border-color:#a34e35}body.SLEEP .panel,body.SLEEP td{background:#080808;border-color:#333}body.SLEEP .green{color:#666}body.SLEEP table{visibility:hidden}body.SLEEP #clock{font-size:15vh}body.SLEEP #controls a{background:#090909;color:#777;border-color:#444}body.STUDY #countdown{font-size:3vh;font-weight:bold}body.STUDY td:first-child{border:2px solid #65cf91}body.CINEMA table{opacity:.35}body.FOCUS td:nth-child(2),body.FOCUS td:nth-child(3){opacity:.4}body.GAMING header,body.FOCUS header,body.STUDY header,body.CINEMA header,body.SLEEP header{border-color:inherit}</style>
 </head>
 <body><div id="screen">
 
@@ -56,7 +56,7 @@ Awaiting instructions.
 <div id="controls"><a id="btn-STANDBY" href="#STANDBY" onclick="setMode('STANDBY');return true;">STANDBY</a><a id="btn-STUDY" href="#STUDY" onclick="setMode('STUDY');return true;">STUDY</a><a id="btn-GAMING" href="#GAMING" onclick="setMode('GAMING');return true;">GAMING</a><a id="btn-CINEMA" href="#CINEMA" onclick="setMode('CINEMA');return true;">CINEMA</a><a id="btn-FOCUS" href="#FOCUS" onclick="setMode('FOCUS');return true;">FOCUS</a><a id="btn-SLEEP" href="#SLEEP" onclick="setMode('SLEEP');return true;">SLEEP</a><a href="?reload=1" onclick="reloadPage();return false;">RELOAD</a></div>
 
 <footer>
-NERV HQ // MAGI INTERFACE // V3.2
+NERV HQ // MAGI INTERFACE // V3.3
 <br>
 LOCAL DISPLAY — NO LIVE DATA CONNECTION
 </footer></div>
@@ -85,7 +85,7 @@ function updateClock() {
 }
 var modes={STANDBY:'Awaiting instructions.',STUDY:'Education protocol initiated.',GAMING:'Recreation protocol initiated.',CINEMA:'Cinema mode initiated.',FOCUS:'Maintain concentration.',SLEEP:'Rest and recovery.'};
 var current='STANDBY';
-function setMode(m){if(!modes[m])return;document.getElementById('btn-'+current).className='';current=m;document.getElementById('btn-'+m).className='active';document.getElementById('mode').innerHTML=m+' MODE';document.getElementById('message').innerHTML=modes[m];}
+function setMode(m){if(!modes[m])return;document.getElementById('btn-'+current).className='';current=m;document.body.className=m;document.getElementById('btn-'+m).className='active';document.getElementById('mode').innerHTML=m+' MODE';document.getElementById('message').innerHTML=modes[m];}
 function syncMode(){var m=window.location.hash.substring(1);if(modes[m])setMode(m);}
 function reloadPage(){window.location.replace(window.location.pathname+'?v='+new Date().getTime()+'#'+current);}
 setMode('STANDBY');syncMode();window.onhashchange=syncMode;updateClock();setInterval(updateClock,1000);setInterval(reloadPage,300000);
